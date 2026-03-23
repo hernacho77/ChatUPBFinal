@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package edu.upb.chatupb_v2.repository;
+package edu.upb.chatupb_v2.model.repository;
 
 import lombok.*;
 
@@ -14,7 +14,7 @@ import java.io.Serializable;
 @AllArgsConstructor
 @NoArgsConstructor
 public class Contact implements Serializable, Model {
-    public static final String ME_CODE = "af3bc20a-766c-4cd4-813d-b1067a01fa9a";
+    public static final String ME_CODE = "af3bc20a-766c-4cd4-813d-elpoderosoHe";
 
 
     public static final class Column{
@@ -37,8 +37,7 @@ public class Contact implements Serializable, Model {
     public String roomCode(){
         return ME_CODE + code;
     }
-    
-
 }
+
 
 

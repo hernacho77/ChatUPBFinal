@@ -35,6 +35,8 @@
                       <Component id="jtIp" min="-2" pref="168" max="-2" attributes="0"/>
                       <EmptySpace type="separate" max="-2" attributes="0"/>
                       <Component id="jBtnConectar" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                      <Component id="jBtnOffline" min="-2" max="-2" attributes="0"/>
                   </Group>
               </Group>
               <EmptySpace pref="107" max="32767" attributes="0"/>
@@ -48,6 +50,7 @@
               <Group type="103" groupAlignment="3" attributes="0">
                   <Component id="jtIp" alignment="3" min="-2" max="-2" attributes="0"/>
                   <Component id="jBtnConectar" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="jBtnOffline" alignment="3" min="-2" max="-2" attributes="0"/>
               </Group>
               <EmptySpace min="-2" pref="143" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="3" attributes="0">
@@ -68,6 +71,14 @@
       </Properties>
       <Events>
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jBtnConectarActionPerformed"/>
+      </Events>
+    </Component>
+    <Component class="javax.swing.JButton" name="jBtnOffline">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Offline"/>
+      </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jBtnOfflineActionPerformed"/>
       </Events>
     </Component>
     <Component class="javax.swing.JButton" name="jBtnEnviar">

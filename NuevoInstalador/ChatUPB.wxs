@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+    <Product Id="*" Name="ChatUPB_V2" Language="1033" Version="1.0.0.0" Manufacturer="UPB" UpgradeCode="dbfb6afc-20fe-49ea-b8f1-c6f9e20a9e7f">
+        <Package InstallerVersion="200" Compressed="yes" InstallScope="perUser" />
+        <MajorUpgrade DowngradeErrorMessage="A newer version of ChatUPB is already installed." />
+
+        <MediaTemplate EmbedCab="yes" />
+
+        <!-- Directorios: Instalaremos en LocalAppDataFolder (%localappdata%) porque no requiere permisos de administrador
+             y permite que la base de datos sqlite sea escrita. -->
+        <Directory Id="TARGETDIR" Name="SourceDir">
+            <Directory Id="LocalAppDataFolder">
+                <Directory Id="INSTALLFOLDER" Name="ChatUPB">
+                    <!-- Java Directory será insertado dinamicamente -->
+                </Directory>
+            </Directory>
+            
+            <Directory Id="ProgramMenuFolder">
+                <Directory Id="ApplicationProgramsFolder" Name="ChatUPB" />
+            </Directory>
+            
+            <Directory Id="DesktopFolder" Name="Desktop" />
+        </Directory>
+
+        <DirectoryRef Id="INSTALLFOLDER">
+            <!-- Componente principal: El JAR y la Base de datos -->
+            <Component Id="MainApp" Guid="4184c7e7-fdec-4b07-bff8-a61bd8a58a74">
+                <File Id="MainJar" Source="..\target\ChatUPB_V2-1.0-SNAPSHOT-jar-with-dependencies.jar" KeyPath="yes" />
+                <File Id="DatabaseFile" Source="..\chat_upb.sqlite" />
+                <File Id="AppIconFile" Source="icon.ico" />
+            </Component>
+        </DirectoryRef>
+
+        <!-- Accesos Directos (Shortcuts) para Menu Inicio y Escritorio -->
+        <DirectoryRef Id="ApplicationProgramsFolder">
+            <Component Id="ApplicationShortcut" Guid="4a9d70fa-4927-4c3e-8f6a-495034870f44">
+                <!-- Usamos javaw.exe desde el JRE empaquetado y pasamos el jar -->
+                <Shortcut Id="ApplicationStartMenuShortcut" 
+                          Name="ChatUPB" 
+                          Description="ChatUPB Application"
+                          Target="[INSTALLFOLDER]bin\javaw.exe"
+                          Arguments="-jar &quot;[INSTALLFOLDER]ChatUPB_V2-1.0-SNAPSHOT-jar-with-dependencies.jar&quot;"
+                          WorkingDirectory="INSTALLFOLDER"
+                          Icon="IconApp" />
+                <RemoveFolder Id="ApplicationProgramsFolder" On="uninstall"/>
+                <RegistryValue Root="HKCU" Key="Software\UPB\ChatUPB" Name="installed" Type="integer" Value="1" KeyPath="yes"/>
+            </Component>
+        </DirectoryRef>
+
+        <DirectoryRef Id="DesktopFolder">
+            <Component Id="DesktopShortcut" Guid="7ebcb4b2-e931-4179-b1be-2de4e01fb342">
+                <Shortcut Id="AppDesktopShortcut" 
+                          Name="ChatUPB" 
+                          Description="ChatUPB Application"
+                          Target="[INSTALLFOLDER]bin\javaw.exe"
+                          Arguments="-jar &quot;[INSTALLFOLDER]ChatUPB_V2-1.0-SNAPSHOT-jar-with-dependencies.jar&quot;"
+                          WorkingDirectory="INSTALLFOLDER"
+                          Icon="IconApp" />
+                <RegistryValue Root="HKCU" Key="Software\UPB\ChatUPB" Name="desktop" Type="integer" Value="1" KeyPath="yes"/>
+            </Component>
+        </DirectoryRef>
+
+        <!-- Registramos el Icono en Wix -->
+        <Icon Id="IconApp" SourceFile="icon.ico"/>
+        
+        <Feature Id="ProductFeature" Title="ChatUPB_V2" Level="1">
+            <ComponentRef Id="MainApp" />
+            <ComponentRef Id="ApplicationShortcut" />
+            <ComponentRef Id="DesktopShortcut" />
+            <ComponentGroupRef Id="JreComponents" />
+        </Feature>
+    </Product>
+</Wix>

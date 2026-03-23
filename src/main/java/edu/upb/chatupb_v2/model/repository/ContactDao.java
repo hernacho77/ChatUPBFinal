@@ -1,4 +1,4 @@
-package edu.upb.chatupb_v2.repository;
+package edu.upb.chatupb_v2.model.repository;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -9,8 +9,7 @@ import java.sql.SQLException;
 import java.util.List;
 
 @Slf4j
-public class ContactDao {
-
+public class ContactDao implements EcontactDao {
 
     private DaoHelper<Contact> helper;
 
@@ -35,12 +34,12 @@ public class ContactDao {
         return prefacturaSync;
     };
 
-    public static boolean existColumn(ResultSet result, String columnName) {
+    public boolean existColumn(ResultSet result, String columnName) {
         try {
             result.findColumn(columnName);
             return true;
         } catch (SQLException sqlex) {
-            //log.error("No se encontro la columna: {}", columnName); // log innecesario
+            // log.error("No se encontro la columna: {}", columnName); // log innecesario
         }
         return false;
     }
@@ -57,7 +56,7 @@ public class ContactDao {
 
     public boolean existByCode(String code) throws ConnectException, SQLException {
         String query = "SELECT count(*) FROM contact WHERE code='" + code + "'";
-        return helper.executeQueryCount(query, null) == 1;
+        return helper.executeQueryCount(query, null) >= 1;
     }
 
     public Contact findByCode(String code) throws ConnectException, SQLException {

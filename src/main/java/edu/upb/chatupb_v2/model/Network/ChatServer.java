@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package edu.upb.chatupb_v2.bl.server;
+package edu.upb.chatupb_v2.model.Network;
 
 import java.io.IOException;
 import java.net.ServerSocket;
@@ -16,6 +16,7 @@ public class ChatServer extends Thread {
 
     private final ServerSocket server;
     private SocketListener socketListener;
+
     public ChatServer() throws IOException {
         this.server = new ServerSocket(port);
     }
@@ -29,7 +30,7 @@ public class ChatServer extends Thread {
         while (true) {
             try {
                 SocketClient socketClient = new SocketClient(this.server.accept());
-                socketClient.addListener(this.socketListener);
+                socketClient.addListener(this.socketListener);//socketclient.addlistener(Mediador.getInstance)
                 socketClient.start();
             } catch (Exception e) {
                 e.printStackTrace();
@@ -37,3 +38,4 @@ public class ChatServer extends Thread {
         }
     }
 }
+

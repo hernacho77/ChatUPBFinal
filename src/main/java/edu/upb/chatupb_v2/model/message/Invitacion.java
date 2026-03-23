@@ -1,4 +1,4 @@
-package edu.upb.chatupb_v2.bl.message;
+package edu.upb.chatupb_v2.model.message;
 
 import java.util.regex.Pattern;
 
@@ -10,6 +10,7 @@ public class Invitacion extends Message{
     public Invitacion() {
         super("001");
     }
+
     public Invitacion(String idUsuario, String nombre) {
         super("001");
         this.idUsuario = idUsuario;
@@ -26,12 +27,13 @@ public class Invitacion extends Message{
 
     @Override
     public String generarTrama() {
-        return getCodigo() +"|" +idUsuario +"|" +nombre + System.lineSeparator();
+        return getCodigo() +"|" +idUsuario +"|" + nombre + System.lineSeparator();
     }
 
     public String getIdUsuario() {
         return idUsuario;
     }
+
     public void setIdUsuario(String idUsuario) {
         this.idUsuario = idUsuario;
     }
@@ -46,3 +48,4 @@ public class Invitacion extends Message{
 
 
 }
+

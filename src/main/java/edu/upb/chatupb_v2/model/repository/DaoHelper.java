@@ -1,4 +1,4 @@
-package edu.upb.chatupb_v2.repository;
+package edu.upb.chatupb_v2.model.repository;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -8,11 +8,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Autor      :Ricardo Laredo
- * Date       :21-11-18
+ * Autor :Ricardo Laredo
+ * Date :21-11-18
  */
 @Slf4j
-public class DaoHelper<T>  {
+public class DaoHelper<T> {
 
     public DaoHelper() {
         super();
@@ -77,7 +77,8 @@ public class DaoHelper<T>  {
             log.error("Error desconocido al ejecutar query : {}", query, e);
             throw e;
         } finally {
-            if (st != null) st.close();
+            if (st != null)
+                st.close();
             if (!conn.isClosed()) {
                 conn.close();
             }
@@ -89,6 +90,8 @@ public class DaoHelper<T>  {
         Connection conn = null;
         try {
             conn = ConnectionDB.getInstance().getConection();
+            if (conn == null)
+                throw new SQLException("No se logro crear conexion a la base de datos");
         } catch (Exception ex) {
             log.info("No se logro crear conexion a la base de datos", ex);
             throw new SQLException(ex);
@@ -111,7 +114,7 @@ public class DaoHelper<T>  {
             log.error("Error desconocido al ejecutar query : {}", query, e);
             throw new Exception(e);
         } finally {
-            if (!conn.isClosed()) {
+            if (conn != null && !conn.isClosed()) {
                 conn.close();
             }
         }
@@ -141,15 +144,18 @@ public class DaoHelper<T>  {
             st.executeUpdate();
             st.close();
         } catch (SQLException e) {
-            if (st != null) st.close();
+            if (st != null)
+                st.close();
             log.error("Excepcion sql al ejecutar la query : {}  causa => {}", query, e.getMessage());
             throw e;
         } catch (Exception e) {
-            if (st != null) st.close();
+            if (st != null)
+                st.close();
             log.error("Error desconocido al ejecutar query : {}", query, e);
             throw e;
         } finally {
-            if (st != null) st.close();
+            if (st != null)
+                st.close();
             if (!conn.isClosed()) {
                 conn.close();
             }
@@ -188,7 +194,7 @@ public class DaoHelper<T>  {
             log.error("Error desconocido al ejecutar query : {}", query, e);
             throw e;
         } finally {
-            if (!conn.isClosed()) {
+            if (conn != null && !conn.isClosed()) {
                 conn.close();
             }
         }
@@ -202,7 +208,8 @@ public class DaoHelper<T>  {
      * @param params
      * @throws Exception
      */
-    protected T executeProcedureStore(String query, QueryParameters params, ResultProcedureReader<T> reader) throws Exception {
+    protected T executeProcedureStore(String query, QueryParameters params, ResultProcedureReader<T> reader)
+            throws Exception {
         Connection conn;
         CallableStatement st = null;
         try {
@@ -223,18 +230,17 @@ public class DaoHelper<T>  {
             }
             st.close();
             return value;
-        } catch (
-                SQLException e) {
+        } catch (SQLException e) {
             st.close();
             log.error("Excepcion sql al ejecutar la query : {}  causa => {}", query, e.getMessage());
             throw new SQLException(e);
-        } catch (
-                Exception e) {
+        } catch (Exception e) {
             st.close();
             log.error("Error desconocido al ejecutar query : {}", query, e);
             throw new Exception(e);
         } finally {
-            if (st != null) st.close();
+            if (st != null)
+                st.close();
             if (!conn.isClosed()) {
                 conn.close();
             }
@@ -242,3 +248,4 @@ public class DaoHelper<T>  {
     }
 
 }
+

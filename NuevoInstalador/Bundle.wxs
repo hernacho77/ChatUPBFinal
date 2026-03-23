@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi" xmlns:bal="http://schemas.microsoft.com/wix/BalExtension">
+    <Bundle Name="ChatUPB_V2 Installer" Version="1.0.0.0" Manufacturer="UPB" UpgradeCode="ea1debe3-64a6-4bca-a5ed-21a4f0bb45e9" IconSourceFile="icon.ico">
+        <!-- El bootstrapper con UI de usuario estándar y logotipo/icon -->
+        <BootstrapperApplicationRef Id="WixStandardBootstrapperApplication.RtfLicense">
+            <bal:WixStandardBootstrapperApplication LicenseUrl="" ShowVersion="yes" LogoFile="icon.png"/>
+        </BootstrapperApplicationRef>
+
+        <Chain>
+            <!-- Llama al MSI generado previamente -->
+            <MsiPackage SourceFile="ChatUPB.msi" DisplayInternalUI="yes" Compressed="yes" />
+        </Chain>
+    </Bundle>
+</Wix>

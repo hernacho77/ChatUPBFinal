@@ -1,1 +1,18 @@
 /target/
+*.zip
+*.class
+.idea/
+*.sqlite
+NuevoInstalador/jdk/
+NuevoInstalador/jre/
+NuevoInstalador/wix/
+NuevoInstalador/*.zip
+NuevoInstalador/*.msi
+NuevoInstalador/*.wixobj
+NuevoInstalador/*.exe
+NuevoInstalador/*.ico
+NuevoInstalador/*.png
+NuevoInstalador/jre_components.wxs
+/ NuevoInstalador/jdk/
+/ NuevoInstalador/jre/
+/ NuevoInstalador/wix/
